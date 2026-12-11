@@ -20,7 +20,7 @@ format:
 <img src="images/headshot_2.16.2026.jpg" class="home-headshot" alt="David Hall headshot" />
 
 <div class="home-photo-links">
-<a class="home-inline-link" href="https://www.linkedin.com/in/david-hall-58a5b6125/" target="_blank" rel="noopener">LinkedIn</a>
+<a class="home-inline-link" href="https://www.linkedin.com/in/davidhallphd/" target="_blank" rel="noopener">LinkedIn</a>
 <a class="home-inline-link" href="mailto:dhall7@uoregon.edu">Email</a>
 </div>
 :::
