@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f8">
+  <meta name="description" content="Explore how alcohol policy changed across U.S. states and over time using data from the Alcohol Policy Information System.">
+  <title>Alcohol Policy Explorer</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./explorer.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#filters">Skip to filters</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="identity" href="https://econdavidhall.com/data.html">David Hall <span>Research data</span></a>
+      <a class="button light file-button" href="https://github.com/studhall/alcohol-policy-explorer/releases/download/v0.1.0/apis-data-0.1.0.zip">Download full dataset</a>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="intro">
+      <h1>Alcohol Policy Explorer</h1>
+      <p>Explore how alcohol policy changed across states and over time using data from the Alcohol Policy Information System (APIS).</p>
+    </div>
+    <noscript><p>The interactive map requires JavaScript. The full dataset is available above.</p></noscript>
+    <p id="loading" role="status">Loading the APIS snapshot…</p>
+    <div id="explorer" hidden>
+      <form id="filters" class="filters" aria-label="Filter policies">
+        <label for="topic">Policy topic
+          <select id="topic" name="topic"></select>
+        </label>
+        <label for="start">From
+          <input id="start" name="start" type="date" min="1968-01-01" max="2025-01-01" value="2003-01-01" required>
+        </label>
+        <label for="end">Through
+          <input id="end" name="end" type="date" min="1968-01-01" max="2025-01-01" value="2024-12-31" required>
+        </label>
+        <button type="button" class="button light preset" id="preset">Washington study window</button>
+        <p id="filter-error" class="error" role="alert" hidden></p>
+      </form>
+      <p id="study-note" class="study-note" hidden>Washington’s private retail spirits sales began June 1, 2012. The table retains APIS’s legal effective dates. <a href="https://lcb.wa.gov/sites/default/files/publications/annual_report/FY2012-annual-report-final-web.pdf#page=4">Washington timeline</a></p>
+      <section aria-labelledby="map-heading" class="map-card">
+        <div class="map-stage">
+          <div class="section-head">
+            <h2 id="map-heading">Changes by state</h2>
+            <p>Select states on the map to compare their records below.</p>
+          </div>
+          <fieldset class="count-mode">
+            <legend>Count by</legend>
+            <label><input type="radio" name="count-mode" value="changes" checked> Policy changes</label>
+            <label><input type="radio" name="count-mode" value="bills"> Verified bills &amp; rules</label>
+          </fieldset>
+          <div id="map-wrap">
+            <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 975 610" aria-label="Interactive United States policy changes map">
+              <defs>
+                <pattern id="no-coverage" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="10" height="10" fill="#eef0f0"></rect>
+                  <path d="M 0 0 V 10" stroke="#b2bbbe" stroke-width="3"></path>
+                </pattern>
+              </defs>
+            </svg>
+            <div id="map-tooltip" role="tooltip" hidden></div>
+          </div>
+        </div>
+        <aside class="map-aside" aria-label="Map legend and state selection">
+          <p class="eyebrow" id="count-label">Recorded policy changes</p>
+          <p class="legend-description" id="count-definition">Counted once per state, policy topic, and effective date.</p>
+          <ul class="scale" id="legend">
+            <li><span data-band="0"></span>0</li><li><span data-band="1"></span>1–4</li>
+            <li><span data-band="2"></span>5–9</li><li><span data-band="3"></span>10–19</li>
+            <li><span data-band="4"></span>20+</li>
+          </ul>
+          <ul class="legend-notes">
+            <li><span class="legend-partial"></span><span id="partial-label">Partial coverage</span></li>
+            <li><span class="legend-uncovered"></span><span id="uncovered-label">No usable coverage</span></li>
+          </ul>
+          <hr>
+          <p class="map-total" id="map-total"></p>
+          <p id="map-scope"></p>
+          <details id="picker" class="picker">
+            <summary>Choose states</summary>
+            <div id="state-options" class="state-options"></div>
+          </details>
+          <div id="chips" class="chips" aria-label="Selected states"></div>
+          <button id="clear" class="text-button" type="button" hidden>Clear selected states</button>
+        </aside>
+      </section>
+      <section class="records" aria-labelledby="records-heading">
+        <div class="records-header">
+          <div>
+            <h2 id="records-heading">Policy changes</h2>
+            <p id="result-summary" role="status" aria-live="polite"></p>
+          </div>
+          <button class="button filled" id="download" type="button">Download filtered CSV</button>
+        </div>
+        <p class="empty" id="empty" hidden></p>
+        <div id="bill-results" class="bill-results" hidden></div>
+        <div id="table-wrap" class="table-wrap">
+          <table>
+            <caption class="visually-hidden">Filtered APIS policy change records, newest first</caption>
+            <thead><tr><th scope="col">Effective date</th><th scope="col">Jurisdiction</th><th scope="col">Policy topic</th></tr></thead>
+            <tbody id="record-rows"></tbody>
+          </table>
+        </div>
+        <button class="button light more" id="more" type="button" hidden>Show more records</button>
+      </section>
+    </div>
+    <section class="notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Data and coverage</h2>
+      <p>One record represents a topic, jurisdiction, and effective date. A single law may appear in several topics. Counts reflect the APIS snapshot and the selected date range. The full dataset includes federal records that do not appear on the state map.</p>
+      <p><a href="https://github.com/studhall/alcohol-policy-explorer/releases/tag/v0.1.0">APIS 0.1.0 release notes</a> <span aria-hidden="true">·</span> <a href="https://alcoholpolicy.niaaa.nih.gov/policy-topics/download-policy-topic-data">NIAAA APIS</a> <span aria-hidden="true">·</span> <a href="https://github.com/topojson/us-atlas">Census map boundaries</a></p>
+    </section>
+  <section class="record-detail" id="topic-research"></section>
+    </main>
+  <footer class="frame footer">David Hall <span>APIS snapshot · December 2026</span></footer>
+</body>
+</html>
