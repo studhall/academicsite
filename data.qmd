@@ -6,10 +6,21 @@ format:
 ---
 
 <div class="data-hub-intro">
-These projects provide cleaned research data, documentation, and interactive views. Each source remains separate where its underlying population or definition differs.
+These projects provide cleaned research data, documentation, and interactive views.
 </div>
 
 <div class="data-hub-grid">
+
+<section class="data-hub-card">
+<h2>Alcohol Policy Explorer</h2>
+<p>Explore how alcohol policy changed across U.S. states and over time using data from the National Institute on Alcohol Abuse and Alcoholism's Alcohol Policy Information System (APIS).</p>
+<div class="download-actions">
+<a class="btn btn-primary" href="/data/apis-policy-explorer/">Open explorer</a>
+<a class="btn btn-outline-primary" href="https://github.com/studhall/alcohol-policy-explorer/releases/download/v0.1.0/apis-data-0.1.0.zip">Full dataset</a>
+<a class="btn btn-outline-primary" href="https://github.com/studhall/alcohol-policy-explorer">GitHub</a>
+</div>
+</section>
+
 
 <section class="data-hub-card">
 <h2>MOUD Data and Dashboard</h2>

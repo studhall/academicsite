@@ -2,6 +2,7 @@ project:
   type: website
   pre-render: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync_cv.ps1
   resources:
+    - data/apis-policy-explorer/**
     - cv/Hall_CV_Current.pdf
     - data/treatment-facilities-dashboard/data/facility_dashboard_*.csv
     - data/treatment-facilities-dashboard/data/harmonization_crosswalk.csv
